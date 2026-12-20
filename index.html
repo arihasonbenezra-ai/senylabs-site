@@ -217,6 +217,25 @@
 
     a.cell:hover { background: var(--bg-2); }
 
+    .shot {
+      aspect-ratio: 3 / 2;
+      margin-bottom: 12px;
+      overflow: hidden;
+      background: var(--bg-2);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .shot.phone { padding-top: 24px; }
+    .shot.phone img {
+      width: 56%;
+      height: auto;
+      margin: 0 auto;
+      border: 1px solid var(--line-2);
+      border-radius: 28px 28px 0 0;
+    }
+
     .cell .name {
       display: flex;
       justify-content: space-between;
@@ -369,7 +388,7 @@
       <nav>
         <a href="#services">What we build</a>
         <a href="#how">How we work</a>
-        <a href="#apps">Our apps</a>
+        <a href="#apps">Our work</a>
         <a href="work.html" class="btn primary sm">Work with us</a>
       </nav>
     </div>
@@ -381,7 +400,7 @@
       <p class="lede">Seny Labs is a design and development lab in New York and Barcelona. We make websites, web apps, mobile apps, and AI features.</p>
       <div class="actions">
         <a href="work.html#start" class="btn primary">Start a project</a>
-        <a href="#apps" class="btn secondary">See our apps</a>
+        <a href="#apps" class="btn secondary">See our work</a>
       </div>
       <span class="cross bl" aria-hidden="true"></span>
       <span class="cross br" aria-hidden="true"></span>
@@ -451,11 +470,12 @@
   <section id="apps">
     <div class="wrap flush">
       <div class="section-head">
-        <h2>Our own apps</h2>
-        <p>Alongside client work, we design, build, and run these.</p>
+        <h2>Our work</h2>
+        <p>Apps we designed, built, and run ourselves.</p>
       </div>
       <div class="cells two">
         <a class="cell" href="https://thebenchfc.com" target="_blank" rel="noopener">
+          <div class="shot phone"><img src="images/bench-fc.jpg" width="800" height="1738" loading="lazy" alt="The Bench FC app showing Liverpool against Manchester City with a countdown to kickoff"></div>
           <div class="name">The Bench FC <span class="arrow" aria-hidden="true">&#8599;</span></div>
           <div class="cat">Football</div>
           <p>Predict every match, pick the players who'll decide it, and argue it out in live chat with fans of your club.</p>
@@ -465,6 +485,7 @@
           </div>
         </a>
         <a class="cell" href="https://meetezzy.com" target="_blank" rel="noopener">
+          <div class="shot"><img src="images/ezzy.jpg" width="1200" height="799" loading="lazy" alt="The Ezzy homepage, with a sample career coaching chat"></div>
           <div class="name">Ezzy <span class="arrow" aria-hidden="true">&#8599;</span></div>
           <div class="cat">Careers</div>
           <p>A career OS. Resume, company research, practice questions, and full mock interviews in one place, with memory across sessions.</p>
