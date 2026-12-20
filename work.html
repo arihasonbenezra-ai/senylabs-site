@@ -325,7 +325,7 @@
           <p class="lede">Seny Labs takes on a limited number of outside projects. We design and build the whole thing, from first conversation to launch, and you own the code.</p>
           <div class="actions">
             <a href="#start" class="btn primary">Start a project</a>
-            <a href="mailto:info@senylabs.io?subject=Project%20inquiry" class="btn secondary">info@senylabs.io</a>
+            <a href="mailto:hello@senylabs.io?subject=Project%20inquiry" class="btn secondary">hello@senylabs.io</a>
           </div>
         </div>
       </div>
@@ -421,7 +421,7 @@
         <div class="inquiry">
           <div class="aside">
             <h2>Start a project.</h2>
-            <p>A few lines is enough. If you would rather write to us directly, <a href="mailto:info@senylabs.io?subject=Project%20inquiry">info@senylabs.io</a> reaches the same people.</p>
+            <p>A few lines is enough. If you would rather write to us directly, <a href="mailto:hello@senylabs.io?subject=Project%20inquiry">hello@senylabs.io</a> reaches the same people.</p>
           </div>
           <div>
             <form class="f" action="#" method="POST" novalidate>
@@ -503,7 +503,7 @@
       function mailtoFor(d) {
         var subject = 'Project inquiry: ' + form.elements.kind.options[form.elements.kind.selectedIndex].text;
         var body = 'Name: ' + d.name + '\nEmail: ' + d.email + (d.company ? '\nCompany: ' + d.company : '') + '\n\n' + d.message;
-        return 'mailto:info@senylabs.io?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+        return 'mailto:hello@senylabs.io?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
       }
 
       function fallback(d) {

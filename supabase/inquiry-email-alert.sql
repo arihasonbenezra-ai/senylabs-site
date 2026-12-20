@@ -1,4 +1,4 @@
--- Emails info@senylabs.io whenever the Work with us form adds a row to
+-- Emails hello@senylabs.io whenever the Work with us form adds a row to
 -- public.inquiries. Runs in Supabase project jayytlyejlvilxyvoghi.
 --
 -- Needs a Resend API key (sending access, senylabs.io verified) saved in
@@ -31,7 +31,7 @@ begin
 
   payload := jsonb_build_object(
     'from', 'Seny Labs site <inquiries@senylabs.io>',
-    'to', jsonb_build_array('info@senylabs.io'),
+    'to', jsonb_build_array('hello@senylabs.io'),
     'subject', 'Project inquiry from '
       || left(regexp_replace(new.name, '[[:cntrl:]]+', ' ', 'g'), 100),
     'text', concat_ws(E'\n',
