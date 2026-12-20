@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Seny Labs</title>
-  <meta name="description" content="Seny Labs is an independent lab building apps around the things people do together.">
+  <meta name="description" content="Seny Labs is a design and development lab in New York and Barcelona. We build websites, web apps, mobile apps, and AI features for businesses.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2048%2048%27%3E%3Crect%20width=%2748%27%20height=%2748%27%20rx=%2710%27%20fill=%27%23000000%27/%3E%3Cg%20transform=%27translate%286.72%206.72%29%20scale%28.72%29%27%3E%3Cpath%20d=%27M9%2022A18%2018%200%200%201%2045%2022Z%27%20fill=%27%23EDEDED%27/%3E%3Cpath%20d=%27M4.5%2026A16.5%2016.5%200%200%200%2037.5%2026Z%27%20fill=%27none%27%20stroke=%27%23EDEDED%27%20stroke-width=%273%27/%3E%3C/g%3E%3C/svg%3E">
   <meta property="og:title" content="Seny Labs">
-  <meta property="og:description" content="An independent lab building apps around the things people do together.">
+  <meta property="og:description" content="A design and development lab in New York and Barcelona, building software for businesses.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.senylabs.io/">
   <meta name="theme-color" content="#000000">
@@ -203,6 +203,7 @@
       border-top: 1px solid var(--line);
     }
 
+    .cells.two { grid-template-columns: 1fr 1fr; }
     .cells.four { grid-template-columns: repeat(4, 1fr); }
 
     .cell {
@@ -254,18 +255,16 @@
     .status { display: inline-flex; align-items: center; gap: 8px; }
     .status .sd { width: 8px; height: 8px; border-radius: 50%; background: var(--line-2); flex-shrink: 0; }
     .status.live .sd { background: var(--ok); }
-    .status.soon .sd { background: transparent; border: 1px solid var(--ink-2); }
-    .status.lab .sd { background: transparent; border: 1px dashed var(--ink-3); }
 
-    .cells.four .cell { gap: 10px; }
-    .cells.four h3 { font-size: 16px; font-weight: 600; letter-spacing: -0.015em; }
+    .cells.four .cell, .cells.services .cell { gap: 10px; }
+    .cells.four h3, .cells.services h3 { font-size: 16px; font-weight: 600; letter-spacing: -0.015em; }
     .cells.four p { font-size: 14px; flex: 0; }
 
     /* Contact */
 
     .contact {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 2fr 1fr;
       gap: 1px;
       background: var(--line);
     }
@@ -344,7 +343,7 @@
       .hero .wrap { padding: 80px 16px 64px; }
       .hero .lede { font-size: 16px; }
       .section-head { padding: 48px 16px 28px; }
-      .cells, .cells.four { grid-template-columns: 1fr; }
+      .cells, .cells.two, .cells.four { grid-template-columns: 1fr; }
       .cell { padding: 24px 16px; }
       .contact > div { padding: 40px 16px; }
       footer .wrap { padding: 20px 16px 28px; }
@@ -368,8 +367,9 @@
         Seny Labs
       </a>
       <nav>
-        <a href="#apps">Apps</a>
-        <a href="#how">How we build</a>
+        <a href="#services">What we build</a>
+        <a href="#how">How we work</a>
+        <a href="#apps">Our apps</a>
         <a href="work.html" class="btn primary sm">Work with us</a>
       </nav>
     </div>
@@ -377,49 +377,46 @@
 
   <section class="hero">
     <div class="wrap">
-      <h1>We build apps around the things people do together.</h1>
-      <p class="lede">Seny Labs is an independent lab in New York and Barcelona. The current work is in entertainment, careers, and community.</p>
+      <h1>We design and build software for businesses.</h1>
+      <p class="lede">Seny Labs is a design and development lab in New York and Barcelona. We make websites, web apps, mobile apps, and AI features.</p>
       <div class="actions">
-        <a href="#apps" class="btn primary">See the apps</a>
-        <a href="work.html" class="btn secondary">Work with us</a>
+        <a href="work.html#start" class="btn primary">Start a project</a>
+        <a href="#apps" class="btn secondary">See our apps</a>
       </div>
       <span class="cross bl" aria-hidden="true"></span>
       <span class="cross br" aria-hidden="true"></span>
     </div>
   </section>
 
-  <section id="apps">
+  <section id="services">
     <div class="wrap flush">
       <div class="section-head">
-        <h2>Apps</h2>
-        <p>Each one does a single job for one part of your week.</p>
+        <h2>What we build</h2>
       </div>
-      <div class="cells">
-        <a class="cell" href="https://thebenchfc.com" target="_blank" rel="noopener">
-          <div class="name">The Bench FC <span class="arrow" aria-hidden="true">&#8599;</span></div>
-          <div class="cat">Football</div>
-          <p>Predict every match, pick the players who'll decide it, and argue it out in live chat with fans of your club.</p>
-          <div class="meta">
-            <span class="status live"><span class="sd"></span>In testing on iOS</span>
-            <span class="domain">thebenchfc.com</span>
-          </div>
-        </a>
-        <a class="cell" href="https://meetezzy.com" target="_blank" rel="noopener">
-          <div class="name">Ezzy <span class="arrow" aria-hidden="true">&#8599;</span></div>
-          <div class="cat">Careers</div>
-          <p>A career OS. Resume, company research, practice questions, and full mock interviews in one place, with memory across sessions.</p>
-          <div class="meta">
-            <span class="status soon"><span class="sd"></span>Launching December 2026</span>
-            <span class="domain">meetezzy.com</span>
-          </div>
-        </a>
+      <div class="cells services">
         <div class="cell">
-          <div class="name">Untitled</div>
-          <div class="cat">Community</div>
-          <p>A community app. Details when there is something to show.</p>
-          <div class="meta">
-            <span class="status lab"><span class="sd"></span>In the lab</span>
-          </div>
+          <h3>Product design</h3>
+          <p>Brand identity, interface design, and prototypes you can test before any code is written.</p>
+        </div>
+        <div class="cell">
+          <h3>Websites</h3>
+          <p>Marketing sites, landing pages, and company sites.</p>
+        </div>
+        <div class="cell">
+          <h3>Web apps</h3>
+          <p>Dashboards, internal tools, and customer portals, with accounts, data, and payments.</p>
+        </div>
+        <div class="cell">
+          <h3>Mobile apps</h3>
+          <p>iOS and Android, from the first screen to the store listing.</p>
+        </div>
+        <div class="cell">
+          <h3>AI and machine learning</h3>
+          <p>Assistants, search, and automation, plus custom models trained on your data.</p>
+        </div>
+        <div class="cell">
+          <h3>Something else</h3>
+          <p>If it is not on this list, ask. We will tell you quickly whether we can do it.</p>
         </div>
       </div>
     </div>
@@ -428,25 +425,54 @@
   <section id="how">
     <div class="wrap flush">
       <div class="section-head">
-        <h2>How we build</h2>
+        <h2>How we work</h2>
       </div>
       <div class="cells four">
         <div class="cell">
           <h3>Small team, long leash.</h3>
-          <p>Whoever builds a product owns it, from the first commit to launch.</p>
+          <p>Whoever builds your project owns it, from the first commit to launch.</p>
         </div>
         <div class="cell">
-          <h3>AI inside the product.</h3>
-          <p>Each app remembers you and adapts to how you use it, so there are fewer repeated decisions every time you open it.</p>
+          <h3>Scope before code.</h3>
+          <p>You get a written scope and a start date before we build anything, and a fixed price where the work allows it.</p>
         </div>
         <div class="cell">
-          <h3>One job per app.</h3>
-          <p>Each app does one thing for one part of your week. We ship, watch how people use it, and remove what they don't.</p>
+          <h3>See it as it is built.</h3>
+          <p>You have a staging link from the first week and a check-in every week.</p>
         </div>
         <div class="cell">
-          <h3>Designed for the moment of use.</h3>
-          <p>A match kicking off. An interview in ten minutes. Whatever we build has to work right then, with no setup and nothing to learn.</p>
+          <h3>You own the code.</h3>
+          <p>The repository is in your name when we are done.</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="apps">
+    <div class="wrap flush">
+      <div class="section-head">
+        <h2>Our own apps</h2>
+        <p>Alongside client work, we design, build, and run these.</p>
+      </div>
+      <div class="cells two">
+        <a class="cell" href="https://thebenchfc.com" target="_blank" rel="noopener">
+          <div class="name">The Bench FC <span class="arrow" aria-hidden="true">&#8599;</span></div>
+          <div class="cat">Football</div>
+          <p>Predict every match, pick the players who'll decide it, and argue it out in live chat with fans of your club.</p>
+          <div class="meta">
+            <span class="status live"><span class="sd"></span>On the App Store</span>
+            <span class="domain">thebenchfc.com</span>
+          </div>
+        </a>
+        <a class="cell" href="https://meetezzy.com" target="_blank" rel="noopener">
+          <div class="name">Ezzy <span class="arrow" aria-hidden="true">&#8599;</span></div>
+          <div class="cat">Careers</div>
+          <p>A career OS. Resume, company research, practice questions, and full mock interviews in one place, with memory across sessions.</p>
+          <div class="meta">
+            <span class="status live"><span class="sd"></span>Live</span>
+            <span class="domain">meetezzy.com</span>
+          </div>
+        </a>
       </div>
     </div>
   </section>
@@ -455,16 +481,16 @@
     <div class="wrap flush">
       <div class="contact">
         <div>
-          <h2>Get in touch.</h2>
-          <p class="lede">Questions, press, or a project you need built.</p>
+          <h2>Start a project.</h2>
+          <p class="lede">Tell us what you need built. We reply within two business days.</p>
           <div class="actions">
-            <a class="btn primary" href="mailto:hello@senylabs.io">hello@senylabs.io</a>
-            <a class="btn secondary" href="work.html">Work with us</a>
+            <a class="btn primary" href="work.html#start">Start a project</a>
+            <a class="btn secondary" href="mailto:hello@senylabs.io">hello@senylabs.io</a>
           </div>
         </div>
         <div>
           <div class="notify-label">Launch notes</div>
-          <p class="notify-help">One email per launch. Nothing else.</p>
+          <p class="notify-help">One email each time we launch an app.</p>
           <form class="notify" action="#" method="POST" novalidate>
             <input class="input" type="email" name="email" placeholder="you@email.com" autocomplete="email" required aria-label="Email address">
             <button class="btn primary" type="submit">Notify me</button>
