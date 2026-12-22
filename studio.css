@@ -1,0 +1,86 @@
+:root { --bg:#000000; --bg-2:#0c0c0c; --line:#252525; --ink:#ffffff; --ink-2:#bdbdbd; --accent:#d5d5d5; }
+.wrap {max-width:1240px; border-inline:0; padding-inline:40px}
+header {background:rgba(0,0,0,.93)}
+header .wrap {height:82px}
+.wordmark {font-size:21px;letter-spacing:-.045em}
+.wordmark svg {height:32px;width:32px}
+.wordmark path:first-child {fill:var(--ink)}
+.wordmark path:last-child {stroke:var(--ink)}
+.f-note.err {font-weight:600;border-left:2px solid currentColor;padding-left:10px}
+nav {gap:32px}
+.btn, nav .btn {border-radius:32px;font-weight:500}
+nav .btn.sm, nav a.btn {height:40px;padding:0 20px;font-size:14px;background:var(--ink);color:#111}
+.btn.primary:hover, nav .btn:hover {background:var(--accent);border-color:var(--accent);color:#111}
+button {cursor:pointer}
+a:focus-visible,button:focus-visible,summary:focus-visible {outline:2px solid var(--accent);outline-offset:4px}
+.hero {overflow:hidden}
+.hero .wrap {display:grid;grid-template-columns:55% 45%;align-items:center;padding-block:clamp(64px,7vw,110px)}
+.intro {position:relative;z-index:1}
+.hero h1 {font-size:clamp(54px,6.6vw,87px);line-height:1.02;font-weight:500;letter-spacing:-.055em}
+.hero h1 span {color:var(--accent);font-weight:400}
+.hero .lede {font-size:clamp(17px,1.42vw,20px);color:var(--ink-2);line-height:1.55;max-width:45ch;margin:26px 0 32px}
+.hero .actions {display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.hero .btn {padding-inline:23px;height:50px;font-size:15px}
+.hero .btn span {font-size:20px;margin-left:6px}
+.hero svg {width:116%;margin:-8% 0 -8% -6%;display:block;overflow:visible}
+.kicker {font:500 12px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+#services {background:var(--bg-2)}
+#services .wrap {padding-block:68px 80px}
+.example-head {display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.example-head h2,.section-head h2,#seny h2 {font-size:clamp(32px,3.05vw,44px);letter-spacing:-.05em;font-weight:500;line-height:1.1}
+.switch {display:flex;gap:4px;border:1px solid #444;padding:4px;border-radius:40px}
+.switch button {background:transparent;font:inherit;color:var(--ink-2);font-size:15px;border:0;border-radius:28px;padding:10px 18px}
+.switch button[aria-pressed=true] {background:var(--ink);color:var(--bg)}
+.switch button:hover {box-shadow:inset 0 0 0 1px var(--accent)}
+.example {display:grid;grid-template-columns:1fr 1.05fr;gap:8%;margin-top:48px;align-items:center}
+.example[hidden] {display:none}
+.example h3 {font-size:clamp(25px,2.4vw,36px);line-height:1.2;letter-spacing:-.035em;font-weight:500;margin:16px 0}
+.example p,.cell p {font-size:17px;color:var(--ink-2);line-height:1.6}
+.example blockquote {background:#191919;border-radius:19px;padding:32px;font-size:20px;line-height:1.55}
+.example blockquote span {display:block;margin-bottom:16px}
+.example small {display:block;font-size:14px;color:var(--ink-2);margin-top:20px}
+.section-head {padding:70px 40px 40px}
+.cell {padding:40px}
+.cell h3 {font-size:23px;font-weight:500;letter-spacing:-.035em}
+#seny {background:var(--bg-2)}
+#seny .wrap {margin-top:0;padding-block:clamp(44px,6vw,80px)}
+#seny h2 {margin:12px 0 20px}
+#seny p + p {margin-top:14px}
+.memory-demo {background:#191919;border-radius:19px;padding:clamp(22px,3vw,32px)}
+.memory-demo dt {color:var(--ink-2);font-size:14px;margin:20px 0 5px}
+.memory-demo dd {font-size:18px}
+.memory-demo details {margin-top:22px;border-top:1px solid #414141;padding-top:18px}
+.memory-demo summary {cursor:pointer;font-weight:500}
+.memory-demo details p {margin-top:14px}
+@media (max-width:850px){
+  nav {gap:15px}
+  .wrap {padding-inline:24px}
+  .hero .wrap {grid-template-columns:60% 40%}
+  .hero .btn {padding-inline:15px;font-size:14px}
+  .example {gap:28px}
+  .cell,.section-head {padding:32px 24px}
+  .cells.process {grid-template-columns:1fr}
+}
+@media (max-width:740px){
+  nav a:not(.btn){display:none}
+  header .wrap {height:68px}
+  nav .btn.sm,nav a.btn {padding-inline:14px;font-size:13px;height:36px}
+  .wordmark {font-size:18px;gap:7px}
+  .wordmark svg {width:26px}
+  .hero .wrap,.example {grid-template-columns:1fr}
+  .hero .wrap {padding-block:54px 0}
+  .hero h1 {font-size:clamp(40px,12.6vw,66px)}
+  .hero .lede {margin:20px 0 24px}
+  .hero svg {width:min(95%,370px);margin:0 auto}
+  .hero .actions {gap:8px}
+  .hero .btn {height:44px;padding-inline:13px}
+  .hero .btn span {font-size:16px;margin:0}
+  #services .wrap {padding-block:44px}
+  .switch {width:100%;display:grid;grid-template-columns:1fr 1fr;border-radius:23px}
+  .switch button {flex:1;padding:9px 2px;font-size:13px}
+  .example {margin-top:34px}
+  .example blockquote {font-size:18px;padding:22px}
+}
+
+section {scroll-margin-top:82px}
+.inquiry h1 {text-wrap:balance}

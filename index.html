@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Seny Labs</title>
-  <meta name="description" content="Seny Labs is a design and development lab in New York and Barcelona. We build websites, web apps, mobile apps, and AI features for businesses.">
+  <title>Seny Labs · Custom AI agents for individuals and businesses</title>
+  <meta name="description" content="Seny Labs builds custom AI agents that connect the tools you already use, from a personal calendar to a small business’s inbox, bookings, and invoices.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2048%2048%27%3E%3Crect%20width=%2748%27%20height=%2748%27%20rx=%2710%27%20fill=%27%23000000%27/%3E%3Cg%20transform=%27translate%286.72%206.72%29%20scale%28.72%29%27%3E%3Cpath%20d=%27M9%2022A18%2018%200%200%201%2045%2022Z%27%20fill=%27%23EDEDED%27/%3E%3Cpath%20d=%27M4.5%2026A16.5%2016.5%200%200%200%2037.5%2026Z%27%20fill=%27none%27%20stroke=%27%23EDEDED%27%20stroke-width=%273%27/%3E%3C/g%3E%3C/svg%3E">
-  <meta property="og:title" content="Seny Labs">
-  <meta property="og:description" content="A design and development lab in New York and Barcelona, building software for businesses.">
+  <meta property="og:title" content="Seny Labs · AI agents built around you">
+  <meta property="og:description" content="Seny Labs builds custom AI agents that connect the tools you already use, from a personal calendar to a small business’s inbox, bookings, and invoices.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.senylabs.io/">
   <meta name="theme-color" content="#000000">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #000000;
@@ -23,10 +23,7 @@
       --ink: #EDEDED;
       --ink-2: #A1A1A1;
       --ink-3: #666666;
-      --ok: #3FA66B;
-      --err: #FF6166;
       --sans: 'Geist', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
-      --mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace;
     }
 
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -133,50 +130,6 @@
 
     .btn.sm { height: 32px; padding: 0 14px; font-size: 13px; }
 
-    /* Hero */
-
-    .hero .wrap {
-      position: relative;
-      padding: 128px 32px 104px;
-      text-align: center;
-    }
-
-    .hero h1 {
-      font-weight: 600;
-      font-size: clamp(2.5rem, 6vw, 4.75rem);
-      line-height: 1.02;
-      letter-spacing: -0.045em;
-      max-width: 16ch;
-      margin: 0 auto;
-      text-wrap: balance;
-    }
-
-    .hero .lede {
-      margin: 24px auto 0;
-      max-width: 46ch;
-      font-size: 18px;
-      line-height: 1.55;
-      color: var(--ink-2);
-      text-wrap: balance;
-    }
-
-    .hero .actions {
-      margin-top: 36px;
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .cross { position: absolute; width: 13px; height: 13px; pointer-events: none; }
-    .cross::before, .cross::after { content: ''; position: absolute; background: var(--line-2); }
-    .cross::before { left: 6px; top: 0; width: 1px; height: 13px; }
-    .cross::after { top: 6px; left: 0; width: 13px; height: 1px; }
-    .cross.bl { left: -7px; bottom: -7px; }
-    .cross.br { right: -7px; bottom: -7px; }
-
-    /* Section heads */
-
     .section-head { padding: 64px 32px 40px; }
 
     .section-head h2 {
@@ -203,9 +156,6 @@
       border-top: 1px solid var(--line);
     }
 
-    .cells.two { grid-template-columns: 1fr 1fr; }
-    .cells.four { grid-template-columns: repeat(4, 1fr); }
-
     .cell {
       background: var(--bg);
       padding: 32px;
@@ -215,120 +165,12 @@
       transition: background 0.15s ease;
     }
 
-    a.cell:hover { background: var(--bg-2); }
-
-    .shot {
-      aspect-ratio: 3 / 2;
-      margin-bottom: 12px;
-      overflow: hidden;
-      background: var(--bg-2);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-    }
-
-    .shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
-    .shot.phone { padding-top: 24px; }
-    .shot.phone img {
-      width: 56%;
-      height: auto;
-      margin: 0 auto;
-      border: 1px solid var(--line-2);
-      border-radius: 28px 28px 0 0;
-    }
-
-    .cell .name {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 20px;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-    }
-
-    .cell .name .arrow {
-      color: var(--ink-3);
-      font-size: 18px;
-      transition: color 0.15s ease, transform 0.15s ease;
-    }
-
-    a.cell:hover .arrow { color: var(--ink); transform: translate(2px, -2px); }
-
-    .cell .cat { font-size: 13px; color: var(--ink-3); margin-top: -8px; }
-
-    .cell p { font-size: 15px; color: var(--ink-2); line-height: 1.55; flex: 1; }
-
-    .cell .meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-top: 12px;
-      padding-top: 16px;
-      border-top: 1px solid var(--line);
-      font-size: 13px;
-      color: var(--ink-2);
-    }
-
-    .cell .domain { font-family: var(--mono); font-size: 12px; color: var(--ink-3); }
-
-    .status { display: inline-flex; align-items: center; gap: 8px; }
-    .status .sd { width: 8px; height: 8px; border-radius: 50%; background: var(--line-2); flex-shrink: 0; }
-    .status.live .sd { background: var(--ok); }
-
-    .cells.four .cell, .cells.services .cell { gap: 10px; }
-    .cells.four h3, .cells.services h3 { font-size: 16px; font-weight: 600; letter-spacing: -0.015em; }
-    .cells.four p { font-size: 14px; flex: 0; }
-
     /* Contact */
 
-    .contact {
-      display: grid;
-      grid-template-columns: 2fr 1fr;
-      gap: 1px;
-      background: var(--line);
-    }
-
-    .contact > div { background: var(--bg); padding: 64px 32px; }
-
-    .contact h2 {
-      font-weight: 600;
-      font-size: clamp(1.75rem, 3vw, 2.5rem);
-      letter-spacing: -0.035em;
-      line-height: 1.1;
-    }
-
-    .contact .lede { margin-top: 12px; font-size: 16px; color: var(--ink-2); max-width: 40ch; }
-
-    .contact .actions { margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap; }
-
-    .notify-label { font-size: 14px; font-weight: 500; }
-    .notify-help { margin-top: 4px; margin-bottom: 16px; font-size: 14px; color: var(--ink-2); }
-
-    .notify { display: flex; gap: 8px; }
-
-    .input {
-      height: 40px;
-      width: 100%;
-      min-width: 0;
-      padding: 0 12px;
-      background: var(--bg);
-      border: 1px solid var(--line-2);
-      border-radius: 6px;
-      color: var(--ink);
-      font-family: var(--sans);
-      font-size: 14px;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .input::placeholder { color: var(--ink-3); }
-    .input:focus { outline: none; border-color: #888888; box-shadow: 0 0 0 1px #888888; }
-
-    .notify .btn { border-radius: 6px; }
-    .notify .btn:disabled { opacity: 0.5; cursor: default; }
-
-    .notify-note { margin-top: 10px; font-size: 13px; color: var(--ink-3); }
-    .notify-note.ok { color: var(--ink); }
-    .notify-note.err { color: var(--err); }
+    .wrap.contact {padding-block:clamp(48px,7vw,90px);text-align:center}
+    .contact h2 {font-size:clamp(32px,3.4vw,48px);letter-spacing:-.05em;font-weight:500;line-height:1.1;text-wrap:balance}
+    .contact p {margin:16px auto 26px;font-size:17px;color:var(--ink-2);max-width:48ch;text-wrap:balance}
+    .contact .btn {height:50px;padding-inline:24px;font-size:15px}
 
     /* Footer */
 
@@ -349,9 +191,7 @@
     /* Responsive */
 
     @media (max-width: 900px) {
-      .cells, .cells.four { grid-template-columns: 1fr 1fr; }
-      .contact { grid-template-columns: 1fr; }
-      .contact > div { padding: 48px 32px; }
+      .cells { grid-template-columns: 1fr 1fr; }
     }
 
     @media (max-width: 640px) {
@@ -359,20 +199,17 @@
       .wrap.flush { padding: 0; }
       .cross { display: none; }
       nav a:not(.btn) { display: none; }
-      .hero .wrap { padding: 80px 16px 64px; }
-      .hero .lede { font-size: 16px; }
       .section-head { padding: 48px 16px 28px; }
-      .cells, .cells.two, .cells.four { grid-template-columns: 1fr; }
+      .cells { grid-template-columns: 1fr; }
       .cell { padding: 24px 16px; }
-      .contact > div { padding: 40px 16px; }
       footer .wrap { padding: 20px 16px 28px; }
-      .notify { flex-direction: column; }
     }
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
     }
   </style>
+  <link rel="stylesheet" href="/studio.css">
 </head>
 <body>
 
@@ -386,190 +223,155 @@
         Seny Labs
       </a>
       <nav>
-        <a href="#services">What we build</a>
-        <a href="#how">How we work</a>
-        <a href="#apps">Our work</a>
-        <a href="/work" class="btn primary sm">Work with us</a>
+        <a href="#services">Examples</a>
+        <a href="#how">Our process</a>
+        <a href="#seny">Meet Seny</a>
+        <a href="/work" class="btn primary sm">Talk to us</a>
       </nav>
     </div>
   </header>
 
+  <main>
   <section class="hero">
     <div class="wrap">
-      <h1>We design and build software for businesses.</h1>
-      <p class="lede">Seny Labs is a design and development lab in New York and Barcelona. We make websites, web apps, mobile apps, and AI features.</p>
-      <div class="actions">
-        <a href="/work#start" class="btn primary">Start a project</a>
-        <a href="#apps" class="btn secondary">See our work</a>
+      <div class="intro">
+        <h1>AI agents built<br><span>around you.</span></h1>
+        <p class="lede">Running a business or organizing everyday life often means piecing things together across apps. Seny Labs builds a custom AI agent to connect your tools and follow up on what matters to you.</p>
+        <div class="actions">
+          <a href="/work" class="btn primary">Talk to us <span aria-hidden="true">↗</span></a>
+          <a href="#services" class="btn secondary">See examples <span aria-hidden="true">↓</span></a>
+        </div>
       </div>
-      <span class="cross bl" aria-hidden="true"></span>
-      <span class="cross br" aria-hidden="true"></span>
+      <svg viewBox="-280 -280 560 560" aria-hidden="true">
+        <defs>
+          <linearGradient id="thread" x2="0.9" y2="0.4">
+            <stop stop-color="#909090"/><stop offset=".46" stop-color="#ffffff"/>
+            <stop offset="1" stop-color="#bcbcbc"/>
+          </linearGradient>
+          <radialGradient id="halo">
+            <stop stop-color="#ffffff" stop-opacity=".105"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <circle r="345" fill="url(#halo)"/>
+        <g id="threads" fill="none" stroke="url(#thread)" stroke-width=".95" transform="rotate(-22)"></g>
+      </svg>
     </div>
   </section>
-
   <section id="services">
-    <div class="wrap flush">
-      <div class="section-head">
-        <h2>What we build</h2>
-      </div>
-      <div class="cells services">
-        <div class="cell">
-          <h3>Product design</h3>
-          <p>Brand identity, interface design, and prototypes you can test before any code is written.</p>
-        </div>
-        <div class="cell">
-          <h3>Websites</h3>
-          <p>Marketing sites, landing pages, and company sites.</p>
-        </div>
-        <div class="cell">
-          <h3>Web apps</h3>
-          <p>Dashboards, internal tools, and customer portals, with accounts, data, and payments.</p>
-        </div>
-        <div class="cell">
-          <h3>Mobile apps</h3>
-          <p>iOS and Android, from the first screen to the store listing.</p>
-        </div>
-        <div class="cell">
-          <h3>AI and machine learning</h3>
-          <p>Assistants, search, and automation, plus custom models trained on your data.</p>
-        </div>
-        <div class="cell">
-          <h3>Something else</h3>
-          <p>If it is not on this list, ask. We will tell you quickly whether we can do it.</p>
+    <div class="wrap">
+      <div class="example-head">
+        <h2>What slips through the cracks?</h2>
+        <div class="switch" role="group" aria-label="Choose an example">
+          <button aria-pressed="true" aria-controls="business">Small business</button>
+          <button aria-pressed="false" aria-controls="personal">Personal</button>
+          <button aria-pressed="false" aria-controls="hr">Recruiting</button>
+          <button aria-pressed="false" aria-controls="ops">Operations</button>
         </div>
       </div>
+      <article class="example" id="business">
+        <div>
+          <span class="kicker">Independent catering business</span>
+          <h3>“Which bookings still need my attention?”</h3>
+          <p>Your agent checks customer emails against your booking calendar and invoices. It catches missing deposits and changes to orders before you buy supplies.</p>
+        </div>
+        <blockquote><span class="kicker">Sample response</span>Saturday’s client emailed to add six guests. Your calendar still says 24, and the invoice is for 24. The deposit has cleared.<small>I drafted a revised quote for 30 guests. Want to review it?</small></blockquote>
+      </article>
+      <article class="example" id="personal" hidden>
+        <div>
+          <span class="kicker">Personal assistant</span>
+          <h3>“Plan a night out around the show.”</h3>
+          <p>Your agent checks your calendar, looks for places that fit your tastes, and works out the route between stops. You decide what to book.</p>
+        </div>
+        <blockquote><span class="kicker">Sample response</span>The show starts at 8. I found a small Korean barbecue spot six minutes from the theater. A 6 o’clock table leaves time to browse the bookshop next door.<small>Would you like me to check for a table for two?</small></blockquote>
+      </article>
+      <article class="example" id="hr" hidden>
+        <div>
+          <span class="kicker">Recruiting coordinator</span>
+          <h3>“Where are candidates getting stuck?”</h3>
+          <p>With access to your hiring system and team calendars, an agent can spot missing feedback and draft reminders. Your recruiters review messages and make hiring decisions.</p>
+        </div>
+        <blockquote><span class="kicker">Sample response</span>Four candidates have been waiting since Monday. Three are missing feedback from the same interview panel. All three interviewers are free at 2 tomorrow.<small>Review the draft debrief invitation?</small></blockquote>
+      </article>
+      <article class="example" id="ops" hidden>
+        <div>
+          <span class="kicker">Client operations</span>
+          <h3>“Are we ready for Friday’s kickoff?”</h3>
+          <p>Your agent compares the signed scope in your CRM with the project plan and recent email. It flags gaps before the client asks about them.</p>
+        </div>
+        <blockquote><span class="kicker">Sample response</span>The contract includes a training session, but there’s no trainer on the project plan. The client asked for two dates by Thursday.<small>I drafted a note to the training lead for your review.</small></blockquote>
+      </article>
     </div>
   </section>
-
   <section id="how">
     <div class="wrap flush">
-      <div class="section-head">
-        <h2>How we work</h2>
-      </div>
-      <div class="cells four">
-        <div class="cell">
-          <h3>Small team, long leash.</h3>
-          <p>Whoever builds your project owns it, from the first commit to launch.</p>
-        </div>
-        <div class="cell">
-          <h3>Scope before code.</h3>
-          <p>You get a written scope and a start date before we build anything, and a fixed price where the work allows it.</p>
-        </div>
-        <div class="cell">
-          <h3>See it as it is built.</h3>
-          <p>You have a staging link from the first week and a check-in every week.</p>
-        </div>
-        <div class="cell">
-          <h3>You own the code.</h3>
-          <p>The repository is in your name when we are done.</p>
-        </div>
+      <div class="section-head"><h2>How we build your agent</h2></div>
+      <div class="cells process">
+        <div class="cell"><span class="kicker">01 / Discovery</span><h3>Show us a real day.</h3>
+          <p>Show us where you copy information from one app into another, or chase a missing answer. We map the steps, the people involved, and the decisions you want to keep.</p></div>
+        <div class="cell"><span class="kicker">02 / Integration</span><h3>Connect your tools.</h3>
+          <p>We check which APIs your systems support and agree on permissions. You define what the agent can read, what it can change, and when it must ask.</p></div>
+        <div class="cell"><span class="kicker">03 / Onboarding</span><h3>Teach it your way.</h3>
+          <p>We test with examples you choose. You show us where the agent gets it wrong, and we refine its instructions and maintain the connections over time.</p></div>
       </div>
     </div>
   </section>
-
-  <section id="apps">
-    <div class="wrap flush">
-      <div class="section-head">
-        <h2>Our work</h2>
-        <p>Apps we designed, built, and run ourselves.</p>
+  <script>
+    const threads = document.querySelector('#threads');
+    for (let i = 0; i < 108; i++) {
+      const t = i / 107, angle = t * Math.PI;
+      const ring = document.createElementNS(threads.namespaceURI, 'ellipse');
+      ring.setAttribute('rx', 223 - 48 * Math.sin(angle));
+      ring.setAttribute('ry', 70 + 62 * Math.cos(angle) ** 2);
+      ring.setAttribute('transform', 'rotate(' + (t * 180) + ') translate(0 ' + (52 * Math.sin(angle * 2)) + ')');
+      ring.setAttribute('opacity', .36 + .5 * Math.abs(Math.cos(angle)));
+      threads.append(ring);
+    }
+    const choices = document.querySelectorAll('.switch button');
+    choices.forEach(button => button.addEventListener('click', () => {
+      choices.forEach(choice => {
+        choice.setAttribute('aria-pressed', String(choice === button));
+        document.getElementById(choice.getAttribute('aria-controls')).hidden = choice !== button;
+      });
+    }));
+  </script>
+  <section id="seny" aria-labelledby="seny-title">
+    <div class="wrap example">
+      <div>
+        <span class="kicker">Inside Seny Labs</span>
+        <h2 id="seny-title">Meet Seny.</h2>
+        <p>Seny is our founder’s personal AI agent. She learns his preferences over time, with room for him to change his mind.</p>
+        <p>If a pattern seems to be changing, Seny shows you what she noticed. You can keep, edit, or remove the preference she remembers.</p>
       </div>
-      <div class="cells two">
-        <a class="cell" href="https://thebenchfc.com" target="_blank" rel="noopener">
-          <div class="shot phone"><img src="images/bench-fc.jpg" width="800" height="1738" loading="lazy" alt="The Bench FC app showing Liverpool against Manchester City with a countdown to kickoff"></div>
-          <div class="name">The Bench FC <span class="arrow" aria-hidden="true">&#8599;</span></div>
-          <div class="cat">Football</div>
-          <p>Predict every match, pick the players who'll decide it, and argue it out in live chat with fans of your club.</p>
-          <div class="meta">
-            <span class="status live"><span class="sd"></span>On the App Store</span>
-            <span class="domain">thebenchfc.com</span>
-          </div>
-        </a>
-        <a class="cell" href="https://meetezzy.com" target="_blank" rel="noopener">
-          <div class="shot"><img src="images/ezzy.jpg" width="1200" height="799" loading="lazy" alt="The Ezzy homepage, with a sample career coaching chat"></div>
-          <div class="name">Ezzy <span class="arrow" aria-hidden="true">&#8599;</span></div>
-          <div class="cat">Careers</div>
-          <p>A career OS. Resume, company research, practice questions, and full mock interviews in one place, with memory across sessions.</p>
-          <div class="meta">
-            <span class="status live"><span class="sd"></span>Live</span>
-            <span class="domain">meetezzy.com</span>
-          </div>
-        </a>
+      <div class="memory-demo">
+        <span class="kicker">Sample memory review</span>
+        <dl>
+          <dt>Saved preference</dt>
+          <dd>I prefer morning meetings.</dd>
+          <dt>What Seny noticed</dt>
+          <dd>You moved two client calls to the afternoon this week. Do you still prefer mornings?</dd>
+        </dl>
+        <details>
+          <summary>See an example correction</summary>
+          <p>“Keep mornings for my own team. For client calls, suggest times after lunch.”</p>
+        </details>
       </div>
     </div>
   </section>
 
   <section id="contact">
-    <div class="wrap flush">
-      <div class="contact">
-        <div>
-          <h2>Start a project.</h2>
-          <p class="lede">Tell us what you need built. We reply within two business days.</p>
-          <div class="actions">
-            <a class="btn primary" href="/work#start">Start a project</a>
-            <a class="btn secondary" href="mailto:hello@senylabs.io">hello@senylabs.io</a>
-          </div>
-        </div>
-        <div>
-          <div class="notify-label">Launch notes</div>
-          <p class="notify-help">One email each time we launch an app.</p>
-          <form class="notify" action="#" method="POST" novalidate>
-            <input class="input" type="email" name="email" placeholder="you@email.com" autocomplete="email" required aria-label="Email address">
-            <button class="btn primary" type="submit">Notify me</button>
-          </form>
-          <p class="notify-note"></p>
-        </div>
-      </div>
+    <div class="wrap contact">
+      <h2>What would you like to hand off?</h2>
+      <p>Tell us about one task and the tools you use today. We’ll reply within two business days.</p>
+      <a class="btn primary" href="/work#start">Talk to us <span aria-hidden="true">↗</span></a>
     </div>
   </section>
 
+  </main>
   <footer>
     <div class="wrap">
       <span>&copy; 2026 Seny Labs LLC &middot; New York, NY</span>
       <a href="/privacy">Privacy</a>
     </div>
   </footer>
-
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script>
-    (function () {
-      var form = document.querySelector('.notify');
-      if (!form || typeof supabase === 'undefined') return;
-
-      var client = supabase.createClient(
-        'https://jayytlyejlvilxyvoghi.supabase.co',
-        'sb_publishable_-A2RAM0Y9u6uYkzlLkGxbQ_s10CnKnL'
-      );
-
-      var note = form.parentElement.querySelector('.notify-note');
-      var input = form.querySelector('input[type="email"]');
-      var button = form.querySelector('button');
-
-      function say(text, cls) {
-        note.textContent = text;
-        note.className = 'notify-note' + (cls ? ' ' + cls : '');
-      }
-
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        var email = input.value.trim();
-        if (!email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
-          say('Enter a valid email address.', 'err');
-          input.focus();
-          return;
-        }
-        button.disabled = true;
-        client.from('waitlist').insert({ email: email }).then(function (res) {
-          if (!res.error) { form.remove(); say("You're on the list.", 'ok'); return; }
-          if (res.error.code === '23505') { form.remove(); say('Already on the list.', 'ok'); return; }
-          say('That did not go through. Try again.', 'err');
-          button.disabled = false;
-        }).catch(function () {
-          say('That did not go through. Try again.', 'err');
-          button.disabled = false;
-        });
-      });
-    })();
-  </script>
-
 </body>
 </html>
