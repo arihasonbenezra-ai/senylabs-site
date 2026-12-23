@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Talk to us · Seny Labs</title>
-  <meta name="description" content="Seny Labs builds custom AI agents that connect the tools you already use, from a personal calendar to a small business’s inbox, bookings, and invoices.">
+  <meta name="description" content="Talk to Seny Labs about a problem your People or Talent team needs help solving.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2048%2048%27%3E%3Crect%20width=%2748%27%20height=%2748%27%20rx=%2710%27%20fill=%27%23000000%27/%3E%3Cg%20transform=%27translate%286.72%206.72%29%20scale%28.72%29%27%3E%3Cpath%20d=%27M9%2022A18%2018%200%200%201%2045%2022Z%27%20fill=%27%23EDEDED%27/%3E%3Cpath%20d=%27M4.5%2026A16.5%2016.5%200%200%200%2037.5%2026Z%27%20fill=%27none%27%20stroke=%27%23EDEDED%27%20stroke-width=%273%27/%3E%3C/g%3E%3C/svg%3E">
   <meta name="theme-color" content="#000000">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -218,7 +218,10 @@
         Seny Labs
       </a>
       <nav>
+        <a href="/#why">Why Seny Labs</a>
+        <a href="/#capabilities">Capabilities</a>
         <a href="/#services">Examples</a>
+        <a href="/#stack">Integrations</a>
         <a href="/#how">Our process</a>
         <a href="/#seny">Meet Seny</a>
         <a href="mailto:hello@senylabs.io" class="btn primary sm">Email us</a>
@@ -231,8 +234,8 @@
       <div class="wrap flush">
         <div class="inquiry">
           <div class="aside">
-            <h1>What would you like to connect?</h1>
-            <p>Tell us what you’re juggling and where you lose time. A few lines are enough. Please leave out confidential or sensitive information. Or email <a href="mailto:hello@senylabs.io?subject=Project%20inquiry">hello@senylabs.io</a>.</p>
+            <h1>What would you build?</h1>
+            <p>Tell us about an idea you’d like to explore or a problem you want to solve. Please leave out candidate and employee details. Or email <a href="mailto:hello@senylabs.io?subject=Project%20inquiry">hello@senylabs.io</a>.</p>
           </div>
           <div>
             <form class="f" action="#" method="POST" novalidate>
@@ -249,18 +252,18 @@
                 <input id="f-company" name="company" type="text" autocomplete="organization">
               </div>
               <div>
-                <label for="f-kind">Who is the agent for?</label>
+                <label for="f-kind">Which team is this for?</label>
                 <select id="f-kind" name="kind">
-                  <option value="personal">Me</option>
-                  <option value="business">My small or midsize business</option>
-                  <option value="team">My team or organization</option>
-                  <option value="both">Personal and business use</option>
+                  <option value="talent">Talent acquisition</option>
+                  <option value="people">People Operations</option>
+                  <option value="hr">HR and recruiting</option>
+                  <option value="other">Another team</option>
                   <option selected value="unsure">Not sure yet</option>
                 </select>
               </div>
               <div class="full">
-                <label for="f-message">What would you like your agent to do?</label>
-                <textarea id="f-message" name="message" placeholder="I take bookings by email and track payments in another app. I’d like to know who needs a follow-up." required></textarea>
+                <label for="f-message">What are you trying to do?</label>
+                <textarea id="f-message" name="message" placeholder="We want to see how hiring two more engineers would affect our budget without rebuilding the spreadsheet every time." required></textarea>
               </div>
               <div class="full actions">
                 <button class="btn primary" type="submit">Send</button>
@@ -304,7 +307,8 @@
           name: f.name.value.trim(),
           email: f.email.value.trim(),
           company: f.company.value.trim() || null,
-          kind: f.kind.value === "unsure" ? "unsure" : "ai",
+          // The team is recorded in the message. Project type is determined after discovery.
+          kind: "unsure",
           message: f.message.value.trim()
         };
       }
@@ -334,7 +338,7 @@
           say('Name, a valid email, and a few words about the project are required.', 'err');
           return;
         }
-        d.message = 'Agent for ' + form.elements.kind.selectedOptions[0].text + '\n\n' + d.message;
+        d.message = 'Team · ' + form.elements.kind.selectedOptions[0].text + '\n\n' + d.message;
         if (!client) { fallback(d); return; }
         button.disabled = true;
         client.from('inquiries').insert(d).then(function (res) {
