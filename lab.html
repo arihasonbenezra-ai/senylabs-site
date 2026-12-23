@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meet Seny, Our Personal AI Assistant | Seny Labs</title>
+  <meta name="description" content="Explore six sample conversations with Seny, our founder’s personal AI assistant, from meeting preparation and scheduling to Spanish practice and price alerts.">
+  <link rel="canonical" href="https://www.senylabs.io/lab">
+  <link rel="icon" type="image/svg+xml" href="/images/seny-labs.svg">
+  <meta property="og:title" content="Meet Seny, Our Personal AI Assistant | Seny Labs">
+  <meta property="og:description" content="Explore six sample conversations with Seny, our founder’s personal AI assistant, from meeting preparation and scheduling to Spanish practice and price alerts.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Seny Labs">
+  <meta property="og:url" content="https://www.senylabs.io/lab">
+  <meta name="theme-color" content="#000000">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #000000;
+      --bg-2: #0A0A0A;
+      --line: #1F1F1F;
+      --line-2: #333333;
+      --ink: #EDEDED;
+      --ink-2: #A1A1A1;
+      --ink-3: #666666;
+      --sans: 'Geist', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { font-size: 16px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    ::selection { background: var(--ink); color: var(--bg); }
+
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+    /* Layout rails: one container, two vertical hairlines that run the full page */
+
+    .wrap {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 32px;
+      border-left: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+    }
+
+    .wrap.flush { padding: 0; }
+
+    section { border-bottom: 1px solid var(--line); scroll-margin-top: 64px; }
+
+    /* Header */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    header .wrap {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .wordmark {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+    }
+
+    .wordmark svg { width: 22px; height: 22px; }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+    }
+
+    nav a { color: var(--ink-2); transition: color 0.15s ease; }
+    nav a:hover { color: var(--ink); }
+
+    /* Buttons */
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 40px;
+      padding: 0 18px;
+      border-radius: 9999px;
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1;
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn.primary { background: var(--ink); color: #000; border-color: var(--ink); }
+    .btn.primary:hover { background: #CCCCCC; border-color: #CCCCCC; }
+    nav a.btn.primary { color: #000; }
+    nav a.btn.primary:hover { color: #000; }
+
+    .btn.secondary { background: transparent; color: var(--ink); border-color: var(--line-2); }
+    .btn.secondary:hover { background: var(--bg-2); border-color: #555555; }
+
+    .btn.sm { height: 32px; padding: 0 14px; font-size: 13px; }
+
+    .section-head { padding: 64px 32px 40px; }
+
+    .section-head h2 {
+      font-weight: 600;
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      letter-spacing: -0.035em;
+      line-height: 1.1;
+    }
+
+    .section-head p {
+      margin-top: 10px;
+      font-size: 16px;
+      color: var(--ink-2);
+      max-width: 52ch;
+    }
+
+    /* Cell grids. The gap shows the grid background, so every cell edge is one hairline. */
+
+    .cells {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--line);
+      border-top: 1px solid var(--line);
+    }
+
+    .cell {
+      background: var(--bg);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: background 0.15s ease;
+    }
+
+    /* Contact */
+
+    .wrap.contact {padding-block:clamp(48px,7vw,90px);text-align:center}
+    .contact h2 {font-size:clamp(32px,3.4vw,48px);letter-spacing:-.05em;font-weight:500;line-height:1.1;text-wrap:balance}
+    .contact p {margin:16px auto 26px;font-size:17px;color:var(--ink-2);max-width:48ch;text-wrap:balance}
+    .contact .btn {height:50px;padding-inline:24px;font-size:15px}
+
+    /* Footer */
+
+    footer { margin-top: auto; }
+
+    footer .wrap {
+      padding: 24px 32px 32px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 24px;
+      font-size: 13px;
+      color: var(--ink-3);
+    }
+
+    footer a:hover { color: var(--ink); }
+
+    /* Responsive */
+
+    @media (max-width: 900px) {
+      .cells { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .wrap { padding: 0 16px; border-left: 0; border-right: 0; }
+      .wrap.flush { padding: 0; }
+      .cross { display: none; }
+      nav a:not(.btn) { display: none; }
+      .section-head { padding: 48px 16px 28px; }
+      .cells { grid-template-columns: 1fr; }
+      .cell { padding: 24px 16px; }
+      footer .wrap { padding: 20px 16px 28px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+  <link rel="stylesheet" href="/studio.css">
+</head>
+<body>
+
+  <header>
+    <div class="wrap">
+      <a href="/" class="wordmark">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M9 22 A18 18 0 0 1 45 22 Z" fill="#EDEDED"/>
+          <path d="M4.5 26 A16.5 16.5 0 0 0 37.5 26 Z" fill="none" stroke="#EDEDED" stroke-width="3"/>
+        </svg>
+        Seny Labs
+      </a>
+            <nav aria-label="Main navigation">
+        <a href="/services">Services</a>
+        <a href="/integrations">Integrations</a>
+        <a href="/lab" aria-current="page">Inside the Lab</a>
+        <a href="/work" class="btn primary sm">Let’s talk ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+  <section id="seny" aria-labelledby="seny-title">
+    <div class="wrap lab">
+      <div class="lab-intro">
+        <span class="kicker">Inside the lab</span>
+        <h1 id="seny-title">Meet Seny.</h1>
+        <p>Seny is our founder’s personal AI assistant and the inspiration behind Seny Labs.</p>
+        <p>We test ideas here before bringing them to People teams. How much should an assistant do on its own? When should it ask for permission?</p>
+      </div>
+      <div class="portrait" aria-hidden="true">
+        <div class="seny-face" data-expression="thinking">
+          <img src="/images/seny.webp" width="512" height="512" loading="lazy" alt="">
+          <svg viewBox="0 0 720 720">
+            <g class="eyes-closed">
+              <path d="M298 350 Q328 316 358 350"/>
+              <path d="M414 350 Q444 316 474 350"/>
+            </g>
+            <g class="eyes-open">
+              <ellipse cx="328" cy="338" rx="17" ry="26"/>
+              <ellipse cx="444" cy="338" rx="17" ry="26"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="seny-examples">
+        <div class="seny-example-intro">
+          <h2>Seny in action.</h2>
+          <p>Choose a sample conversation. These examples are scripted and use fictional data.</p>
+        </div>
+        <div class="seny-topics" role="group" aria-label="Choose a Seny example">
+          <button aria-pressed="true" data-demo="brief">Meeting prep</button>
+          <button aria-pressed="false" data-demo="memory">Memory</button>
+          <button aria-pressed="false" data-demo="schedule">Scheduling</button>
+          <button aria-pressed="false" data-demo="web">Web research</button>
+          <button aria-pressed="false" data-demo="learn">Spanish practice</button>
+          <button aria-pressed="false" data-demo="watch">Price alerts</button>
+        </div>
+        <div class="seny-conversation" aria-live="polite" aria-atomic="true">
+          <div class="seny-request"><span>You</span><p id="example-request">What changed since our last hiring review?</p></div>
+          <div class="seny-answer"><span>Seny</span><p id="example-answer">The plan in Drive still lists three open roles. In yesterday’s email, Finance approved a fourth. I’d flag that gap at your 10 a.m. review.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="contact">
+    <div class="wrap contact">
+      <h2>What would you build if you had an engineering team?</h2>
+      <p>Let’s find out.</p>
+      <a class="btn primary" href="/work#start">Start a conversation <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Seny Labs LLC &middot; New York, NY</span>
+      <a href="/privacy">Privacy</a>
+    </div>
+  </footer>
+<script>
+const examples = {
+  "brief": {
+    "request": "What changed since our last hiring review?",
+    "answer": "The plan in Drive still lists three open roles. In yesterday’s email, Finance approved a fourth. I’d flag that gap at your 10 a.m. review.",
+    "expression": "thinking"
+  },
+  "memory": {
+    "request": "What was that onboarding idea I wanted to revisit?",
+    "answer": "You wanted to ask new hires one question at the end of week one. “What did you have to figure out on your own?”",
+    "expression": "listening"
+  },
+  "schedule": {
+    "request": "Can I fit in a 45-minute debrief before lunch tomorrow?",
+    "answer": "You’re free from 10 to 11. I’d start at 10 so you have 15 minutes before your next call. Want me to block it?",
+    "expression": "speaking"
+  },
+  "web": {
+    "request": "Can we cancel the workshop space if our headcount changes?",
+    "answer": "The venue’s cancellation page says you can get a full refund up to seven days before the workshop. For June 18, that gives you until June 11.",
+    "expression": "thinking"
+  },
+  "learn": {
+    "request": "I’ve got five minutes. Can we practice Spanish?",
+    "answer": "Three phrases are due for review. Let’s start with one you missed last time. How would you say “Can we move the meeting to Thursday?”",
+    "expression": "listening"
+  },
+  "watch": {
+    "request": "Let me know when a nonstop round trip from JFK to Barcelona drops below $600.",
+    "answer": "The fare just dropped from $645 to $570. That’s $30 under your target. Want to see the flight times?",
+    "expression": "speaking"
+  }
+};
+document.querySelectorAll('[data-demo]').forEach(button => {
+  button.addEventListener('click', () => {
+    const example = examples[button.dataset.demo];
+    document.querySelectorAll('[data-demo]').forEach(other => other.setAttribute('aria-pressed', String(other === button)));
+    document.querySelector('#example-request').textContent = example.request;
+    document.querySelector('#example-answer').textContent = example.answer;
+    document.querySelector('.seny-answer span').textContent = button.dataset.demo === 'watch' ? 'Seny, later' : 'Seny';
+    document.querySelector('.seny-face').dataset.expression = example.expression;
+  });
+});
+</script>
+</body></html>

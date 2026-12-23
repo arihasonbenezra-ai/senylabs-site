@@ -417,3 +417,103 @@ section {scroll-margin-top:82px}
 @media(prefers-reduced-motion:reduce) {
   .platform-mark, .flow-step {transition:none}
 }
+
+/* Ownership and team independence */
+.ownership {padding-block:clamp(64px,7vw,104px)}
+.ownership h2 {font-size:clamp(36px,4vw,56px);font-weight:500;letter-spacing:-.05em;line-height:1.08;margin:18px 0 24px;text-wrap:balance}
+.ownership-head {max-width:760px}
+.ownership-head p {font-size:clamp(18px,1.6vw,21px);line-height:1.6;color:var(--ink-2);text-wrap:pretty}
+.principles {margin-top:46px;border-top:1px solid #383838}
+.principles > div {display:grid;grid-template-columns:32% 1fr;gap:8%;padding-block:22px;border-bottom:1px solid #383838}
+.principles dt {font-size:21px;font-weight:500;letter-spacing:-.03em;line-height:1.4}
+.principles dd {font-size:17px;line-height:1.6;color:var(--ink-2);max-width:60ch;text-wrap:pretty}
+.ownership-note {font-size:14px;line-height:1.6;color:var(--ink-2);margin-top:22px;max-width:100ch}
+.investment {margin-top:32px;border-block:1px solid #383838;padding-bottom:20px}
+.investment summary {display:flex;align-items:center;gap:18px;padding-top:20px;font-size:20px;font-weight:500;letter-spacing:-.025em}
+.investment summary::after {content:'+';margin-left:auto;font-size:25px}
+.investment[open] summary::after {content:'−';transform:none}
+.comparison-scroll {overflow-x:auto;margin-top:24px}
+.investment table {width:100%;border-collapse:collapse;min-width:580px;text-align:left}
+.investment caption {text-align:left;font-size:14px;color:var(--ink-2);padding-bottom:18px}
+.investment th,.investment td {padding:14px 12px;border-bottom:1px solid #383838;vertical-align:top;font-size:15px}
+.investment th {font-weight:500}
+.investment td {color:var(--ink-2)}
+.founder-note {display:grid;grid-template-columns:32% 1fr;gap:8%;margin-top:46px}
+.founder-note h3 {font-size:24px;font-weight:500;line-height:1.2;letter-spacing:-.035em;text-wrap:balance}
+.founder-note p {font-size:17px;line-height:1.6;color:var(--ink-2);text-wrap:pretty}
+@media(max-width:740px) {
+  .ownership {padding-block:54px}
+  .principles > div,.founder-note {grid-template-columns:1fr;gap:10px}
+  .principles {margin-top:30px}
+  .principles dt {font-size:20px}
+  .investment summary {font-size:18px}
+}
+
+
+nav a[aria-current=page] {color:white;text-decoration:underline;text-underline-offset:7px}
+.page-intro .wrap {padding-block:clamp(64px,8vw,112px)}
+.page-intro h1 {font-size:clamp(46px,6vw,82px);line-height:1.04;letter-spacing:-.055em;font-weight:500;margin:24px 0;text-wrap:balance}
+.page-intro p {color:var(--ink-2);font-size:20px;line-height:1.6;max-width:51ch}
+.text-link {display:inline-block;margin-top:24px;font-size:16px;font-weight:500;border-bottom:1px solid #777;padding-bottom:4px}
+.short-why h2 {font-size:clamp(36px,4.5vw,60px);margin-top:18px}
+.lab-teaser {align-items:center}
+.lab-teaser h2 {font-size:clamp(40px,4.5vw,62px);margin:16px 0}
+.lab-teaser p {color:var(--ink-2);font-size:18px;line-height:1.6}
+.teaser-portrait {display:grid;place-items:center}
+.teaser-portrait img {width:min(70%,300px);height:auto;transition:transform .4s}
+.teaser-portrait:hover img {transform:translateY(-8px)}
+#services .wrap {padding-block:72px}
+@media(max-width:850px) {nav a[href="/services"],nav a[href="/integrations"],nav a[href="/lab"] {display:block}}
+@media(max-width:740px) {
+ header .wrap {height:auto;min-height:68px;flex-wrap:wrap;gap:0}
+ header .wordmark {padding-top:14px;padding-bottom:8px}
+ header nav {width:100%;display:flex;justify-content:space-between;gap:6px;padding-bottom:12px}
+ header nav a:not(.btn) {display:block;font-size:13px}
+ header nav .btn.sm,header nav a.btn {height:32px;font-size:12px;padding:0 10px}
+ .page-intro .wrap {padding-block:48px}
+ .page-intro p {font-size:17px}
+ .lab-teaser {gap:20px}
+ .teaser-portrait {grid-row:1}
+ .teaser-portrait img {width:160px}
+ section {scroll-margin-top:110px}
+}
+@media(prefers-reduced-motion:reduce) {.teaser-portrait img {transition:none}}
+
+.teaser-portrait .seny-face {width:min(70%,300px)}
+.teaser-portrait .seny-face img {width:100%}
+@media(max-width:740px) {.teaser-portrait .seny-face {width:160px}}
+
+.lab-teaser {padding-block:44px}
+.lab-teaser h2 {font-size:clamp(28px,3vw,42px);line-height:1.1}
+.teaser-portrait .seny-face {width:145px}
+#seny-title:is(h1) {font-size:clamp(48px,6vw,78px);font-weight:500;line-height:1.04;letter-spacing:-.055em;margin:18px 0 24px}
+@media(max-width:740px){
+ .lab-teaser {grid-template-columns:1fr 95px;gap:10px;align-items:center}
+ .lab-teaser h2 {font-size:26px}
+ .lab-teaser .teaser-portrait {grid-row:auto}
+ .lab-teaser .seny-face {width:95px}
+}
+
+#seny .lab {row-gap:40px}
+#seny .lab-intro {grid-column:1;grid-row:1}
+#seny .portrait {grid-column:2;grid-row:1}
+.seny-examples {grid-column:1 / -1;border-top:1px solid #393939;padding-top:38px}
+.seny-example-intro h2 {font-size:32px !important;margin:0 0 12px !important}
+.seny-example-intro p {font-size:16px;color:var(--ink-2);line-height:1.6}
+.seny-topics {display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 30px}
+.seny-topics button {font:500 14px/1.35 var(--sans);padding:11px 17px;color:var(--ink-2);background:transparent;border:1px solid #444;border-radius:30px}
+.seny-topics button[aria-pressed=true] {background:white;color:black;border-color:white}
+.seny-topics button:hover {border-color:white}
+.seny-conversation {max-width:800px}
+.seny-request,.seny-answer {display:grid;grid-template-columns:65px 1fr;gap:20px;padding:24px 0}
+.seny-request {border-block:1px solid #303030}
+.seny-conversation span {font-size:15px;font-weight:500}
+.seny-conversation p {font-size:clamp(18px,1.7vw,23px);line-height:1.6;margin:0;color:white;text-wrap:pretty}
+.seny-request p {color:var(--ink-2)}
+@media(max-width:740px){
+ #seny .lab-intro {grid-column:1;grid-row:1}
+ #seny .portrait {grid-column:1;grid-row:2}
+ .seny-request,.seny-answer {grid-template-columns:1fr;gap:10px}
+ .seny-topics {gap:7px}
+ .seny-topics button {font-size:13px;padding:10px 12px}
+}

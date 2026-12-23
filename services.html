@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HR Technology &amp; AI Engineering Services | Seny Labs</title>
+  <meta name="description" content="Explore custom HR software, AI engineering, workflow automation, systems integration, advisory, ongoing support, and training for People teams.">
+  <link rel="canonical" href="https://www.senylabs.io/services">
+  <link rel="icon" type="image/svg+xml" href="/images/seny-labs.svg">
+  <meta property="og:title" content="HR Technology &amp; AI Engineering Services | Seny Labs">
+  <meta property="og:description" content="Explore custom HR software, AI engineering, workflow automation, systems integration, advisory, ongoing support, and training for People teams.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Seny Labs">
+  <meta property="og:url" content="https://www.senylabs.io/services">
+  <meta name="theme-color" content="#000000">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #000000;
+      --bg-2: #0A0A0A;
+      --line: #1F1F1F;
+      --line-2: #333333;
+      --ink: #EDEDED;
+      --ink-2: #A1A1A1;
+      --ink-3: #666666;
+      --sans: 'Geist', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { font-size: 16px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    ::selection { background: var(--ink); color: var(--bg); }
+
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+    /* Layout rails: one container, two vertical hairlines that run the full page */
+
+    .wrap {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 32px;
+      border-left: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+    }
+
+    .wrap.flush { padding: 0; }
+
+    section { border-bottom: 1px solid var(--line); scroll-margin-top: 64px; }
+
+    /* Header */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    header .wrap {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .wordmark {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+    }
+
+    .wordmark svg { width: 22px; height: 22px; }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+    }
+
+    nav a { color: var(--ink-2); transition: color 0.15s ease; }
+    nav a:hover { color: var(--ink); }
+
+    /* Buttons */
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 40px;
+      padding: 0 18px;
+      border-radius: 9999px;
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1;
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn.primary { background: var(--ink); color: #000; border-color: var(--ink); }
+    .btn.primary:hover { background: #CCCCCC; border-color: #CCCCCC; }
+    nav a.btn.primary { color: #000; }
+    nav a.btn.primary:hover { color: #000; }
+
+    .btn.secondary { background: transparent; color: var(--ink); border-color: var(--line-2); }
+    .btn.secondary:hover { background: var(--bg-2); border-color: #555555; }
+
+    .btn.sm { height: 32px; padding: 0 14px; font-size: 13px; }
+
+    .section-head { padding: 64px 32px 40px; }
+
+    .section-head h2 {
+      font-weight: 600;
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      letter-spacing: -0.035em;
+      line-height: 1.1;
+    }
+
+    .section-head p {
+      margin-top: 10px;
+      font-size: 16px;
+      color: var(--ink-2);
+      max-width: 52ch;
+    }
+
+    /* Cell grids. The gap shows the grid background, so every cell edge is one hairline. */
+
+    .cells {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--line);
+      border-top: 1px solid var(--line);
+    }
+
+    .cell {
+      background: var(--bg);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: background 0.15s ease;
+    }
+
+    /* Contact */
+
+    .wrap.contact {padding-block:clamp(48px,7vw,90px);text-align:center}
+    .contact h2 {font-size:clamp(32px,3.4vw,48px);letter-spacing:-.05em;font-weight:500;line-height:1.1;text-wrap:balance}
+    .contact p {margin:16px auto 26px;font-size:17px;color:var(--ink-2);max-width:48ch;text-wrap:balance}
+    .contact .btn {height:50px;padding-inline:24px;font-size:15px}
+
+    /* Footer */
+
+    footer { margin-top: auto; }
+
+    footer .wrap {
+      padding: 24px 32px 32px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 24px;
+      font-size: 13px;
+      color: var(--ink-3);
+    }
+
+    footer a:hover { color: var(--ink); }
+
+    /* Responsive */
+
+    @media (max-width: 900px) {
+      .cells { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .wrap { padding: 0 16px; border-left: 0; border-right: 0; }
+      .wrap.flush { padding: 0; }
+      .cross { display: none; }
+      nav a:not(.btn) { display: none; }
+      .section-head { padding: 48px 16px 28px; }
+      .cells { grid-template-columns: 1fr; }
+      .cell { padding: 24px 16px; }
+      footer .wrap { padding: 20px 16px 28px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+  <link rel="stylesheet" href="/studio.css">
+</head>
+<body>
+
+  <header>
+    <div class="wrap">
+      <a href="/" class="wordmark">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M9 22 A18 18 0 0 1 45 22 Z" fill="#EDEDED"/>
+          <path d="M4.5 26 A16.5 16.5 0 0 0 37.5 26 Z" fill="none" stroke="#EDEDED" stroke-width="3"/>
+        </svg>
+        Seny Labs
+      </a>
+            <nav aria-label="Main navigation">
+        <a href="/services" aria-current="page">Services</a>
+        <a href="/integrations">Integrations</a>
+        <a href="/lab">Inside the Lab</a>
+        <a href="/work" class="btn primary sm">Let’s talk ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+<section class="page-intro"><div class="wrap"><span class="kicker">Engineering for People teams</span><h1>An engineering team.<br>On your terms.</h1><p>From a simple automation to a custom platform, we help you choose what makes sense and build it with you.</p></div></section>
+  <section id="capabilities" aria-labelledby="capabilities-title">
+    <div class="wrap editorial">
+      <div class="capability-intro">
+        <h2 id="capabilities-title">Our capabilities</h2>
+        <p>We build only what needs to be built.</p>
+        <p>Sometimes a simple automation or a connection between two tools is enough. Sometimes you need a custom application. We’ll help you decide which makes sense.</p>
+      </div>
+      <div class="disciplines">
+        <details>
+          <summary><span>01</span>AI Engineering</summary>
+          <p>Custom AI agents, assistants, and applications that can find information and act across your systems. You choose what they can access and when they need approval.</p>
+        </details>
+        <details>
+          <summary><span>02</span>Custom Software Development</summary>
+          <p>Internal platforms, dashboards, and web applications designed around the way your team works, from headcount planning to compensation reviews.</p>
+        </details>
+        <details>
+          <summary><span>03</span>Workflow Automation</summary>
+          <p>We automate the steps between recruiting, onboarding, internal moves, and offboarding using your existing automation tools or custom code.</p>
+          <ul>
+            <li>Multi-step workflows and employee lifecycle events</li>
+            <li>Approvals, notifications, and reminders</li>
+            <li>Document generation and scheduled reporting</li>
+            <li>AI-assisted routing and summaries</li>
+          </ul>
+        </details>
+        <details>
+          <summary><span>04</span>Systems Integration</summary>
+          <p>We connect your systems so teams can enter information once and trust it across the tools they use.</p>
+          <ul>
+            <li>Applicant tracking and HR systems</li>
+            <li>Communication and collaboration platforms</li>
+            <li>Custom APIs and third-party integrations</li>
+            <li>Data synchronization, webhooks, and event triggers</li>
+          </ul>
+        </details>
+        <details>
+          <summary><span>05</span>Technology Strategy &amp; Advisory</summary>
+          <p>We map your processes, review your software, and assess where AI could help. You get a prioritized plan for what to buy, build, automate, or replace.</p>
+        </details>
+        <details>
+          <summary><span>06</span>Managed Engineering</summary>
+          <p>After launch, we monitor workflows, investigate failures, maintain integrations, and adapt the software as your organization changes.</p>
+        </details>
+        <details>
+          <summary><span>07</span>Training &amp; Enablement</summary>
+          <p>Build internal capabilities that last. We help your team manage, adapt, and expand the technology we build together through hands-on training and a documented handover.</p>
+          <ul>
+            <li>Workflow automation training with Zapier, Make, and n8n</li>
+            <li>AI agent configuration and management</li>
+            <li>Custom application administration</li>
+            <li>Technical documentation and playbooks</li>
+            <li>Workshops and knowledge transfer</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+  </section>
+  <section id="how">
+    <div class="wrap flush">
+      <div class="section-head">
+        <h2>How we work with you</h2>
+      </div>
+      <div class="cells process">
+        <div class="cell"><span class="kicker">01 / Strategy</span><h3>Define the goal.</h3>
+          <p>Tell us what you’d like to make possible. We look at what your tools already do and help you decide what to change, connect, or build.</p></div>
+        <div class="cell"><span class="kicker">02 / Engineering</span><h3>Build with your team.</h3>
+          <p>We agree on scope and price, connect your systems, and test the software with the people who’ll use it.</p></div>
+        <div class="cell"><span class="kicker">03 / Support</span><h3>Launch and improve.</h3>
+          <p>We measure what improved, train your team, and hand over the code. We can also monitor, maintain, and adapt it as your needs change.</p></div>
+      </div>
+    </div>
+  </section>
+  <section id="why" aria-labelledby="why-title">
+    <div class="wrap ownership">
+      <div class="ownership-head">
+        <span class="kicker">Your technology. Your terms.</span>
+        <h2 id="why-title">Built for you. Owned by you.</h2>
+        <p>Technology should work the way your team does. We build around your needs, give you ownership of the agreed custom deliverables, and equip your team to take them forward.</p>
+      </div>
+      <dl class="principles">
+        <div>
+          <dt>Built around you.</dt>
+          <dd>Your processes, requirements, and goals shape the solution. We’ll recommend existing software when it’s the right fit.</dd>
+        </div>
+        <div>
+          <dt>Own what you build.</dt>
+          <dd>You pay for the engineering work and own the commissioned solution, including the source code and documentation agreed in the project scope.</dd>
+        </div>
+        <div>
+          <dt>No mandatory retainers.</dt>
+          <dd>Work with us when you need us. Ongoing maintenance, new capabilities, and future projects are optional.</dd>
+        </div>
+        <div>
+          <dt>Independence by design.</dt>
+          <dd>Documentation, training, and handover help your team manage and extend the solution with the engineering partner you choose.</dd>
+        </div>
+        <div>
+          <dt>Built for change.</dt>
+          <dd>You set the priorities as your organization grows. We can help adapt the technology when your needs change.</dd>
+        </div>
+      </dl>
+      <p class="ownership-note">Your project scope defines what you own and the usage rights for any Seny Labs frameworks, reusable components, or development tools included. Seny Labs retains its pre-existing technology. Third-party software, hosting, infrastructure, and AI usage may carry ongoing costs.</p>
+      <details class="investment">
+        <summary>A different way to invest in technology.</summary>
+        <div class="comparison-scroll" role="region" aria-label="Technology investment comparison" tabindex="0">
+          <table>
+            <caption>Typical SaaS purchasing compared with a Seny Labs project. Terms vary by provider and project.</caption>
+            <thead><tr><th scope="col">Consideration</th><th scope="col">Typical SaaS</th><th scope="col">Seny Labs</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Pricing</th><td>Recurring subscriptions</td><td>Scoped engineering projects</td></tr>
+              <tr><th scope="row">Ownership</th><td>Licensed access</td><td>Ownership of agreed custom deliverables</td></tr>
+              <tr><th scope="row">Customization</th><td>Platform features and extensions</td><td>Tailored to your requirements</td></tr>
+              <tr><th scope="row">Implementation</th><td>Provider’s setup and configuration options</td><td>Scoped around your business</td></tr>
+              <tr><th scope="row">Roadmap</th><td>Vendor sets product priorities</td><td>You set project priorities</td></tr>
+              <tr><th scope="row">User growth</th><td>May add seat fees</td><td>No Seny Labs per-seat fees</td></tr>
+              <tr><th scope="row">Knowledge transfer</th><td>Varies by provider</td><td>Agreed documentation, training, and handover</td></tr>
+              <tr><th scope="row">Support</th><td>Often tied to a subscription</td><td>Optional, separately scoped support</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="ownership-note">Custom software needs maintenance and may depend on paid platforms. We’ll help you weigh the ongoing costs before deciding what to buy, connect, or build.</p>
+      </details>
+      <div class="founder-note">
+        <h3>Built by someone who’s been on both sides.</h3>
+        <p>Seny’s founder spent six years as a solutions engineer, then ten years in Talent and Ops, including roles at Spotify, Zocdoc, and Warner Music Group. The person who sits down with your team to understand the work is the same person who builds the software.</p>
+      </div>
+    </div>
+  </section>
+  <section id="contact">
+    <div class="wrap contact">
+      <h2>What would you build if you had an engineering team?</h2>
+      <p>Let’s find out.</p>
+      <a class="btn primary" href="/work#start">Start a conversation <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Seny Labs LLC &middot; New York, NY</span>
+      <a href="/privacy">Privacy</a>
+    </div>
+  </footer>
+
+</body></html>

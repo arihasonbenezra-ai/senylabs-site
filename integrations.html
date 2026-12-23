@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HR Systems Integrations &amp; Workflow Automation | Seny Labs</title>
+  <meta name="description" content="Explore 44 platforms and interactive examples of how recruiting, HR, and workplace tools can work together for interview feedback and onboarding.">
+  <link rel="canonical" href="https://www.senylabs.io/integrations">
+  <link rel="icon" type="image/svg+xml" href="/images/seny-labs.svg">
+  <meta property="og:title" content="HR Systems Integrations &amp; Workflow Automation | Seny Labs">
+  <meta property="og:description" content="Explore 44 platforms and interactive examples of how recruiting, HR, and workplace tools can work together for interview feedback and onboarding.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Seny Labs">
+  <meta property="og:url" content="https://www.senylabs.io/integrations">
+  <meta name="theme-color" content="#000000">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #000000;
+      --bg-2: #0A0A0A;
+      --line: #1F1F1F;
+      --line-2: #333333;
+      --ink: #EDEDED;
+      --ink-2: #A1A1A1;
+      --ink-3: #666666;
+      --sans: 'Geist', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { font-size: 16px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    ::selection { background: var(--ink); color: var(--bg); }
+
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+    /* Layout rails: one container, two vertical hairlines that run the full page */
+
+    .wrap {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 32px;
+      border-left: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+    }
+
+    .wrap.flush { padding: 0; }
+
+    section { border-bottom: 1px solid var(--line); scroll-margin-top: 64px; }
+
+    /* Header */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    header .wrap {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .wordmark {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+    }
+
+    .wordmark svg { width: 22px; height: 22px; }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+    }
+
+    nav a { color: var(--ink-2); transition: color 0.15s ease; }
+    nav a:hover { color: var(--ink); }
+
+    /* Buttons */
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 40px;
+      padding: 0 18px;
+      border-radius: 9999px;
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1;
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn.primary { background: var(--ink); color: #000; border-color: var(--ink); }
+    .btn.primary:hover { background: #CCCCCC; border-color: #CCCCCC; }
+    nav a.btn.primary { color: #000; }
+    nav a.btn.primary:hover { color: #000; }
+
+    .btn.secondary { background: transparent; color: var(--ink); border-color: var(--line-2); }
+    .btn.secondary:hover { background: var(--bg-2); border-color: #555555; }
+
+    .btn.sm { height: 32px; padding: 0 14px; font-size: 13px; }
+
+    .section-head { padding: 64px 32px 40px; }
+
+    .section-head h2 {
+      font-weight: 600;
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      letter-spacing: -0.035em;
+      line-height: 1.1;
+    }
+
+    .section-head p {
+      margin-top: 10px;
+      font-size: 16px;
+      color: var(--ink-2);
+      max-width: 52ch;
+    }
+
+    /* Cell grids. The gap shows the grid background, so every cell edge is one hairline. */
+
+    .cells {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--line);
+      border-top: 1px solid var(--line);
+    }
+
+    .cell {
+      background: var(--bg);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: background 0.15s ease;
+    }
+
+    /* Contact */
+
+    .wrap.contact {padding-block:clamp(48px,7vw,90px);text-align:center}
+    .contact h2 {font-size:clamp(32px,3.4vw,48px);letter-spacing:-.05em;font-weight:500;line-height:1.1;text-wrap:balance}
+    .contact p {margin:16px auto 26px;font-size:17px;color:var(--ink-2);max-width:48ch;text-wrap:balance}
+    .contact .btn {height:50px;padding-inline:24px;font-size:15px}
+
+    /* Footer */
+
+    footer { margin-top: auto; }
+
+    footer .wrap {
+      padding: 24px 32px 32px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 24px;
+      font-size: 13px;
+      color: var(--ink-3);
+    }
+
+    footer a:hover { color: var(--ink); }
+
+    /* Responsive */
+
+    @media (max-width: 900px) {
+      .cells { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .wrap { padding: 0 16px; border-left: 0; border-right: 0; }
+      .wrap.flush { padding: 0; }
+      .cross { display: none; }
+      nav a:not(.btn) { display: none; }
+      .section-head { padding: 48px 16px 28px; }
+      .cells { grid-template-columns: 1fr; }
+      .cell { padding: 24px 16px; }
+      footer .wrap { padding: 20px 16px 28px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+  <link rel="stylesheet" href="/studio.css">
+</head>
+<body>
+
+  <header>
+    <div class="wrap">
+      <a href="/" class="wordmark">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M9 22 A18 18 0 0 1 45 22 Z" fill="#EDEDED"/>
+          <path d="M4.5 26 A16.5 16.5 0 0 0 37.5 26 Z" fill="none" stroke="#EDEDED" stroke-width="3"/>
+        </svg>
+        Seny Labs
+      </a>
+            <nav aria-label="Main navigation">
+        <a href="/services">Services</a>
+        <a href="/integrations" aria-current="page">Integrations</a>
+        <a href="/lab">Inside the Lab</a>
+        <a href="/work" class="btn primary sm">Let’s talk ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+<section class="page-intro"><div class="wrap"><span class="kicker">Systems integration & automation</span><h1>Your stack.<br>Working together.</h1><p>You already have the tools. We connect them so information moves between teams and work moves forward.</p></div></section>
+  <section id="stack" aria-labelledby="stack-title">
+    <div class="wrap">
+      <div class="stack-head">
+        <div>
+          <h2 id="stack-title">Built to work with your stack.</h2>
+          <p>We connect the tools you already pay for, automate the work between them, and build what’s missing.</p>
+        </div>
+        <label>Filter by category
+          <select id="stack-category" aria-controls="platform-list">
+            <option value="featured">Featured platforms</option>
+            <option value="all">All 44 platforms</option>
+            <option>Automation</option>
+            <option>Applicant Tracking</option>
+            <option>HRIS &amp; HCM</option>
+            <option>Communication</option>
+            <option>Productivity</option>
+            <option>Project Management</option>
+            <option>AI &amp; Intelligence</option>
+            <option>Data &amp; Analytics</option>
+            <option>Infrastructure</option>
+          </select>
+        </label>
+      </div>
+      <ul id="platform-list" aria-label="Example platforms">
+        <li data-category="Applicant Tracking" data-featured><img class="platform-mark" src="/images/platforms/greenhouse.svg" alt="" width="40" height="40" loading="lazy">Greenhouse</li>
+        <li data-category="HRIS &amp; HCM" data-featured><img class="platform-mark" src="/images/platforms/workday.svg" alt="" width="40" height="40" loading="lazy">Workday</li>
+        <li data-category="Communication" data-featured><img class="platform-mark" src="/images/platforms/slack.svg" alt="" width="40" height="40" loading="lazy">Slack</li>
+        <li data-category="Productivity" data-featured><img class="platform-mark" src="/images/platforms/google.svg" alt="" width="40" height="40" loading="lazy">Google Workspace</li>
+        <li data-category="AI &amp; Intelligence" data-featured><img class="platform-mark" src="/images/platforms/openai.svg" alt="" width="40" height="40" loading="lazy">OpenAI</li>
+        <li data-category="Applicant Tracking" data-featured><img class="platform-mark" src="/images/platforms/ashby.svg" alt="" width="40" height="40" loading="lazy">Ashby</li>
+        <li data-category="HRIS &amp; HCM" data-featured><img class="platform-mark" src="/images/platforms/rippling.svg" alt="" width="40" height="40" loading="lazy">Rippling</li>
+        <li data-category="Project Management" data-featured><img class="platform-mark" src="/images/platforms/jira.svg" alt="" width="40" height="40" loading="lazy">Jira</li>
+        <li data-category="Automation" data-featured><img class="platform-mark" src="/images/platforms/zapier.svg" alt="" width="40" height="40" loading="lazy">Zapier</li>
+        <li data-category="Productivity" data-featured><img class="platform-mark" src="/images/platforms/microsoft.svg" alt="" width="40" height="40" loading="lazy">Microsoft 365</li>
+        <li data-category="Automation" hidden><img class="platform-mark" src="/images/platforms/make.svg" alt="" width="40" height="40" loading="lazy">Make</li>
+        <li data-category="Automation" hidden><img class="platform-mark" src="/images/platforms/n8n.svg" alt="" width="40" height="40" loading="lazy">n8n</li>
+        <li data-category="Automation" hidden><img class="platform-mark" src="/images/platforms/workato.svg" alt="" width="40" height="40" loading="lazy">Workato</li>
+        <li data-category="Automation" hidden><img class="platform-mark" src="/images/platforms/power-automate.svg" alt="" width="40" height="40" loading="lazy">Power Automate</li>
+        <li data-category="Applicant Tracking" hidden><img class="platform-mark" src="/images/platforms/lever.svg" alt="" width="40" height="40" loading="lazy">Lever</li>
+        <li data-category="Applicant Tracking" hidden><img class="platform-mark" src="/images/platforms/workable.svg" alt="" width="40" height="40" loading="lazy">Workable</li>
+        <li data-category="Applicant Tracking" hidden><img class="platform-mark" src="/images/platforms/smartrecruiters.svg" alt="" width="40" height="40" loading="lazy">SmartRecruiters</li>
+        <li data-category="Applicant Tracking" hidden><img class="platform-mark" src="/images/platforms/icims.png" alt="" width="40" height="40" loading="lazy">iCIMS</li>
+        <li data-category="HRIS &amp; HCM" hidden><img class="platform-mark" src="/images/platforms/bamboohr.svg" alt="" width="40" height="40" loading="lazy">BambooHR</li>
+        <li data-category="HRIS &amp; HCM" hidden><img class="platform-mark" src="/images/platforms/hibob.svg" alt="" width="40" height="40" loading="lazy">HiBob</li>
+        <li data-category="HRIS &amp; HCM" hidden><img class="platform-mark" src="/images/platforms/personio.svg" alt="" width="40" height="40" loading="lazy">Personio</li>
+        <li data-category="HRIS &amp; HCM" hidden><img class="platform-mark" src="/images/platforms/adp.svg" alt="" width="40" height="40" loading="lazy">ADP</li>
+        <li data-category="HRIS &amp; HCM" hidden><img class="platform-mark" src="/images/platforms/ukg.svg" alt="" width="40" height="40" loading="lazy">UKG</li>
+        <li data-category="Communication" hidden><img class="platform-mark" src="/images/platforms/microsoft-teams.svg" alt="" width="40" height="40" loading="lazy">Microsoft Teams</li>
+        <li data-category="Communication" hidden><img class="platform-mark" src="/images/platforms/google-chat.svg" alt="" width="40" height="40" loading="lazy">Google Chat</li>
+        <li data-category="Productivity" hidden><img class="platform-mark" src="/images/platforms/notion.svg" alt="" width="40" height="40" loading="lazy">Notion</li>
+        <li data-category="Productivity" hidden><img class="platform-mark" src="/images/platforms/airtable.svg" alt="" width="40" height="40" loading="lazy">Airtable</li>
+        <li data-category="Project Management" hidden><img class="platform-mark" src="/images/platforms/asana.svg" alt="" width="40" height="40" loading="lazy">Asana</li>
+        <li data-category="Project Management" hidden><img class="platform-mark" src="/images/platforms/monday.svg" alt="" width="40" height="40" loading="lazy">Monday.com</li>
+        <li data-category="Project Management" hidden><img class="platform-mark" src="/images/platforms/linear.svg" alt="" width="40" height="40" loading="lazy">Linear</li>
+        <li data-category="Project Management" hidden><img class="platform-mark" src="/images/platforms/clickup.svg" alt="" width="40" height="40" loading="lazy">ClickUp</li>
+        <li data-category="AI &amp; Intelligence" hidden><img class="platform-mark" src="/images/platforms/anthropic.svg" alt="" width="40" height="40" loading="lazy">Anthropic</li>
+        <li data-category="AI &amp; Intelligence" hidden><img class="platform-mark" src="/images/platforms/gemini.svg" alt="" width="40" height="40" loading="lazy">Gemini</li>
+        <li data-category="AI &amp; Intelligence" hidden><img class="platform-mark" src="/images/platforms/azure.svg" alt="" width="40" height="40" loading="lazy">Azure AI</li>
+        <li data-category="Data &amp; Analytics" hidden><img class="platform-mark" src="/images/platforms/snowflake.svg" alt="" width="40" height="40" loading="lazy">Snowflake</li>
+        <li data-category="Data &amp; Analytics" hidden><img class="platform-mark" src="/images/platforms/bigquery.svg" alt="" width="40" height="40" loading="lazy">BigQuery</li>
+        <li data-category="Data &amp; Analytics" hidden><img class="platform-mark" src="/images/platforms/tableau.svg" alt="" width="40" height="40" loading="lazy">Tableau</li>
+        <li data-category="Data &amp; Analytics" hidden><img class="platform-mark" src="/images/platforms/power-bi.svg" alt="" width="40" height="40" loading="lazy">Power BI</li>
+        <li data-category="Data &amp; Analytics" hidden><img class="platform-mark" src="/images/platforms/looker.svg" alt="" width="40" height="40" loading="lazy">Looker</li>
+        <li data-category="Infrastructure" hidden><img class="platform-mark" src="/images/platforms/aws.svg" alt="" width="40" height="40" loading="lazy">AWS</li>
+        <li data-category="Infrastructure" hidden><img class="platform-mark" src="/images/platforms/google-cloud.svg" alt="" width="40" height="40" loading="lazy">Google Cloud</li>
+        <li data-category="Infrastructure" hidden><img class="platform-mark" src="/images/platforms/supabase.svg" alt="" width="40" height="40" loading="lazy">Supabase</li>
+        <li data-category="Infrastructure" hidden><img class="platform-mark" src="/images/platforms/vercel.svg" alt="" width="40" height="40" loading="lazy">Vercel</li>
+        <li data-category="Infrastructure" hidden><img class="platform-mark" src="/images/platforms/railway.svg" alt="" width="40" height="40" loading="lazy">Railway</li>
+      </ul>
+      <div class="stack-foot">
+        <p>Don’t see your platform? We also build custom integrations using APIs, webhooks, and other available connections.</p>
+        <button id="show-platforms" aria-controls="platform-list">Show all 44 platforms</button>
+      </div>
+      <p class="fine-print">These are examples of tools we can explore with you. Access depends on your plan and permissions. No partnerships are implied.</p>
+    </div>
+  </section>
+  <section id="workflows" aria-labelledby="flow-title">
+    <div class="wrap">
+      <div class="flow-head">
+        <h2 id="flow-title">See how it all connects.</h2>
+        <div class="flow-toggle" role="group" aria-label="Choose a workflow">
+          <button aria-controls="offer-flow" aria-pressed="true">Onboarding</button>
+          <button aria-controls="interview-flow" aria-pressed="false">Hiring decisions</button>
+        </div>
+      </div>
+      <div id="offer-flow" class="workflow">
+        <h3>From offer accepted to day one</h3>
+        <div class="flow-map" role="group" aria-label="From offer accepted to day one">
+          <svg aria-hidden="true"></svg>
+          <button class="flow-step" aria-pressed="true" data-note="An accepted offer in Greenhouse starts onboarding. The workflow reads the start date, team, and hiring manager.">
+            <img class="platform-mark" src="/images/platforms/greenhouse.svg" alt="" width="40" height="40" loading="lazy">
+            <span><strong>Greenhouse</strong>Offer accepted</span>
+          </button>
+          <button class="flow-step" aria-pressed="false" data-note="The workflow checks for missing fields and duplicate records. Once the details are complete, four tasks start in parallel.">
+            <span class="flow-number" aria-hidden="true">02</span>
+            <span><strong>Automation</strong>Check the details</span>
+          </button>
+          <button class="flow-step" aria-pressed="false" data-note="The approved details populate a new employee record. Its ID links the onboarding tasks to the right person.">
+            <img class="platform-mark" src="/images/platforms/rippling.svg" alt="" width="40" height="40" loading="lazy">
+            <span><strong>Rippling</strong>Create employee</span>
+          </button>
+          <button class="flow-step" aria-pressed="false" data-note="IT receives an equipment request with a delivery deadline based on the start date.">
+            <img class="platform-mark" src="/images/platforms/jira.svg" alt="" width="40" height="40" loading="lazy">
+            <span><strong>Jira</strong>Request equipment</span>
+          </button>
+          <button class="flow-step" aria-pressed="false" data-note="The hiring manager gets a private message with the start date and a link to the first-week checklist.">
+            <img class="platform-mark" src="/images/platforms/slack.svg" alt="" width="40" height="40" loading="lazy">
+            <span><strong>Slack</strong>Notify manager</span>
+          </button>
+          <button class="flow-step" aria-pressed="false" data-note="The new hire gets an invitation to the next orientation session after their start date.">
+            <img class="platform-mark" src="/images/platforms/google-calendar.svg" alt="" width="40" height="40" loading="lazy">
+            <span><strong>Google Calendar</strong>Schedule orientation</span>
+          </button>
+          <button class="flow-step" aria-pressed="false" data-note="The employee record, manager notification, and orientation are complete. The laptop is still in transit, so IT owns the remaining task.">
+            <span class="flow-number" aria-hidden="true">07</span>
+            <span><strong>Onboarding dashboard</strong>Track readiness</span>
+          </button>
+        </div>
+      </div>
+      <div id="interview-flow" class="workflow" hidden>
+        <h3>From interview to hiring decision</h3>
+        <div class="flow-map" role="group" aria-label="From interview to hiring decision">
+          <svg aria-hidden="true"></svg>
+          <button class="flow-step" aria-pressed="true" data-note="The final interview ends. The workflow checks which interviewers still need to submit their feedback.">
+            <img class="platform-mark" src="/images/platforms/ashby.svg" alt="" width="40" height="40" loading="lazy">
+            <span><strong>Ashby</strong>Interview completed</span>
+          </button>
+          <button class="flow-step" aria-pressed="false" data-note="Two of three scorecards are in. The workflow identifies the one outstanding review.">
+            <span class="flow-number" aria-hidden="true">02</span>
+            <span><strong>Scorecards</strong>Check feedback</span>
+          </button>
+          <button class="flow-step" aria-pressed="false" data-note="Only the interviewer with missing feedback gets a private reminder and a link to the scorecard.">
+            <img class="platform-mark" src="/images/platforms/slack.svg" alt="" width="40" height="40" loading="lazy">
+            <span><strong>Slack</strong>Send reminder</span>
+          </button>
+          <button class="flow-step" aria-pressed="false" data-note="All three scorecards are complete. The workflow gathers feedback for the hiring team’s debrief.">
+            <img class="platform-mark" src="/images/platforms/ashby.svg" alt="" width="40" height="40" loading="lazy">
+            <span><strong>Ashby</strong>Collect feedback</span>
+          </button>
+          <button class="flow-step" aria-pressed="false" data-note="The assistant groups observations by interview question and links to the source notes. It leaves the hiring decision to the team.">
+            <span class="flow-number" aria-hidden="true">05</span>
+            <span><strong>AI</strong>Summarize evidence</span>
+          </button>
+          <button class="flow-step" aria-pressed="false" data-note="A restricted document brings the evidence, differing views, and open questions together for the panel.">
+            <img class="platform-mark" src="/images/platforms/google-docs.svg" alt="" width="40" height="40" loading="lazy">
+            <span><strong>Google Docs</strong>Prepare debrief</span>
+          </button>
+          <button class="flow-step" aria-pressed="false" data-note="The hiring team reviews the original feedback, discusses open questions, and records its decision in Ashby.">
+            <span class="flow-number" aria-hidden="true">07</span>
+            <span><strong>Hiring team</strong>Review and decide</span>
+          </button>
+        </div>
+      </div>
+      <div class="flow-reader">
+        <div aria-live="polite" aria-atomic="true">
+          <strong id="step-label">01 / 07 · Greenhouse</strong>
+          <p id="step-note">An accepted offer in Greenhouse starts onboarding. The workflow reads the start date, team, and hiring manager.</p>
+        </div>
+        <div class="flow-controls">
+          <button class="btn secondary" id="flow-back" disabled>Back</button>
+          <button class="btn primary" id="flow-next">Next step →</button>
+        </div>
+      </div>
+      <p class="fine-print">Illustrative workflows. Available integrations and permissions vary by organization.</p>
+    </div>
+  </section>
+  <section id="contact">
+    <div class="wrap contact">
+      <h2>What would you build if you had an engineering team?</h2>
+      <p>Let’s find out.</p>
+      <a class="btn primary" href="/work#start">Start a conversation <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Seny Labs LLC &middot; New York, NY</span>
+      <a href="/privacy">Privacy</a>
+    </div>
+  </footer>
+<script>    // Platform directory
+    const category = document.querySelector('#stack-category');
+    const platforms = document.querySelectorAll('#platform-list li');
+    const showAll = document.querySelector('#show-platforms');
+    function filterPlatforms() {
+      const filter = category.value;
+      platforms.forEach(platform => {
+        platform.hidden = filter === 'featured'
+          ? !platform.hasAttribute('data-featured')
+          : filter !== 'all' && platform.dataset.category !== filter;
+      });
+      showAll.textContent = filter === 'all' ? 'Show featured platforms' : 'Show all ' + platforms.length + ' platforms';
+    }
+    category.addEventListener('change', filterPlatforms);
+    showAll.addEventListener('click', () => {
+      const collapsing = category.value === 'all';
+      category.value = collapsing ? 'featured' : 'all';
+      filterPlatforms();
+      if (collapsing) document.querySelector('#stack').scrollIntoView();
+    });
+    filterPlatforms();
+
+    // Illustrative workflows. Each diagram is a set of inspectable steps.
+    const flowChoices = document.querySelectorAll('.flow-toggle button');
+    const flowBack = document.querySelector('#flow-back');
+    const flowNext = document.querySelector('#flow-next');
+    let flow = document.querySelector('#offer-flow');
+    let currentStep = 0;
+
+    function selectStep(index) {
+      const steps = flow.querySelectorAll('.flow-step');
+      currentStep = index % steps.length;
+      const step = steps[currentStep];
+      steps.forEach(button => button.setAttribute('aria-pressed', String(button === step)));
+      document.querySelector('#step-label').textContent =
+        '0' + (currentStep + 1) + ' / 0' + steps.length + ' · ' + step.querySelector('strong').textContent;
+      document.querySelector('#step-note').textContent = step.dataset.note;
+      flowBack.disabled = currentStep === 0;
+      flowNext.textContent = currentStep === steps.length - 1 ? 'Restart ↻' : 'Next step →';
+    }
+
+    flowChoices.forEach(button => button.addEventListener('click', () => {
+      flowChoices.forEach(other => other.setAttribute('aria-pressed', String(other === button)));
+      flow.hidden = true;
+      flow = document.getElementById(button.getAttribute('aria-controls'));
+      flow.hidden = false;
+      selectStep(0);
+      drawConnections();
+    }));
+    document.querySelectorAll('.flow-map').forEach(map => {
+      map.querySelectorAll('.flow-step').forEach((button, index) => {
+        button.addEventListener('click', () => selectStep(index));
+      });
+    });
+    function moveStep(offset) {
+      selectStep(currentStep + offset);
+      const active = flow.querySelector('[aria-pressed=true]');
+      const rect = active.getBoundingClientRect();
+      if (rect.top < 90 || rect.bottom > window.innerHeight) {
+        active.scrollIntoView({block: 'nearest'});
+      }
+    }
+    flowBack.addEventListener('click', () => moveStep(-1));
+    flowNext.addEventListener('click', () => moveStep(1));
+
+    // Connect the button edges after layout, including wrapped labels and zoom.
+    function drawConnections() {
+      const map = flow.querySelector('.flow-map');
+      const svg = map.querySelector('svg');
+      const bounds = map.getBoundingClientRect();
+      if (!bounds.width) return;
+      const nodes = Array.from(map.querySelectorAll('button'), button => {
+        const r = button.getBoundingClientRect();
+        const left = r.left - bounds.left, top = r.top - bounds.top;
+        return {left, top, right: left + r.width, bottom: top + r.height, x: left + r.width/2, y: top + r.height/2};
+      });
+      const vertical = nodes[1].top > nodes[0].bottom;
+      const parallel = flow.id === 'offer-flow';
+      const edges = parallel
+        ? [[0,1],[1,2],[1,3],[1,4],[1,5],[2,6],[3,6],[4,6],[5,6]]
+        : nodes.slice(1).map((_,i) => [i,i+1]);
+      let path = '';
+      for (const [source, target] of edges) {
+        const a = nodes[source], b = nodes[target];
+        if (!vertical) {
+          path += `M${a.right} ${a.y} H${(a.right + b.left) / 2} V${b.y} H${b.left}`;
+          path += 'm-5 -4l5 4-5 4';
+        } else if (!parallel || source === 0) {
+          path += `M${a.x} ${a.bottom} V${b.top} m-4 -5l4 5 4-5`;
+        } else if (source === 1) {
+          path += `M${a.left} ${a.y} H2 V${b.y} H${b.left} m-5 -4l5 4-5 4`;
+        } else {
+          path += `M${a.right} ${a.y} H${bounds.width - 2} V${b.y} H${b.right} m5 -4l-5 4 5 4`;
+        }
+      }
+      const lines = document.createElementNS(svg.namespaceURI, 'path');
+      lines.setAttribute('d', path);
+      svg.replaceChildren(lines);
+    }
+    const flowObserver = new ResizeObserver(drawConnections);
+    document.querySelectorAll('.flow-map, .flow-step').forEach(element => flowObserver.observe(element));
+    selectStep(0);
+
+</script>
+</body></html>
